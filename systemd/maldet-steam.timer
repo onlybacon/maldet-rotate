@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekly maldet scan of the folders in steam.list (Sunday 3:30 AM)
+
+[Timer]
+OnCalendar=Sun *-*-* 03:30:00
+Persistent=false
+
+[Install]
+WantedBy=timers.target

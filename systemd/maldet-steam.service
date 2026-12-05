@@ -1,0 +1,13 @@
+[Unit]
+Description=maldet weekly scan of the folders in steam.list (e.g. game libraries)
+Wants=clamav-daemon.service
+After=clamav-daemon.service
+
+[Service]
+ExecStart=/usr/local/sbin/maldet-rotate.sh --parts /etc/maldet-rotate/steam.list --state /var/lib/maldet-steam --all
+ExecStopPost=/usr/local/sbin/maldet-rotate.sh --resume-monitor
+Type=oneshot
+Nice=0
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+TimeoutStartSec=infinity

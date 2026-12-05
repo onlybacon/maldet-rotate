@@ -1,0 +1,5 @@
+# /etc/maldet-rotate/steam.list — scanned weekly by maldet-steam.service.
+# Any folders you want scanned on their own schedule instead of in the nightly
+# rotation. Same format as parts.list. Remember to "skip:" them there.
+/home/alice/.local/share/Steam/steamapps
+#/mnt/data/SteamLibrary

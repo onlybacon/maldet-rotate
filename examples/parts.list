@@ -1,0 +1,36 @@
+# /etc/maldet-rotate/parts.list
+# One part is scanned per timer run (more if time allows before the deadline).
+# Edit freely — the rotation adapts.
+#   plain line  -> all paths on it are scanned together as one part
+#   each: glob  -> every match becomes its own part
+#   skip: path  -> removed from glob results (doesn't affect plain paths)
+# Check sizes with:  sudo du -sh /usr/* /var/* /home/*/* 2>/dev/null | sort -h
+# If a part takes too long, split it across more lines.
+# Replace "alice" with your user name and /mnt/data with your extra drives.
+
+# --- System ---
+/boot /etc /root /opt /srv /usr/local
+/usr/bin /usr/include /usr/src
+/usr/lib
+/usr/lib32 /usr/libexec
+/usr/share
+/var/cache
+/var/lib
+/var/log /var/spool /var/opt /var/db /var/empty
+
+# --- Home ---
+/home/alice/.local
+/home/alice/.var
+/home/alice/.config
+# every other hidden file/folder in home (.bashrc, .ssh, .wine, ...) as one part
+/home/alice/.[!.]*
+each: /home/alice/*
+skip: /home/alice/.local
+skip: /home/alice/.var
+skip: /home/alice/.config
+skip: /home/alice/.cache
+
+# --- Extra drives (one part per top-level folder) ---
+#each: /mnt/data/*
+# A big game library can get its own weekly scan instead (see steam.list):
+#skip: /mnt/data/SteamLibrary

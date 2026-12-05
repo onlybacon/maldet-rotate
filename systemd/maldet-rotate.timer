@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the maldet rotation (scans parts until the deadline)
+
+[Timer]
+# Mon-Sat; Sunday night belongs to maldet-steam.timer.
+# For once a week instead, use e.g.:  OnCalendar=Wed *-*-* 03:30:00
+OnCalendar=Mon..Sat *-*-* 03:30:00
+# A missed night (computer off) is just skipped — the rotation resumes next run
+Persistent=false
+
+[Install]
+WantedBy=timers.target

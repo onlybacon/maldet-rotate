@@ -1,0 +1,13 @@
+[Unit]
+Description=maldet rotating partial system scan (one part per run)
+Wants=clamav-daemon.service
+After=clamav-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/maldet-rotate.sh
+ExecStopPost=/usr/local/sbin/maldet-rotate.sh --resume-monitor
+Nice=0
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+TimeoutStartSec=infinity
